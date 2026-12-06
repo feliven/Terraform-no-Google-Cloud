@@ -6,10 +6,10 @@ terraform {
     }
   }
 
-  # backend "gcs" {
-  #   bucket = "tf-bucket-alura-gcp-ace"
-  #   prefix = "terraform/state"
-  # }
+  backend "gcs" {
+    bucket = "tf-bucket-alura-gcp-ace"
+    prefix = "terraform/state"
+  }
 }
 
 provider "google" {
