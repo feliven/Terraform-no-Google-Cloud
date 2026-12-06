@@ -56,6 +56,6 @@ resource "google_compute_firewall" "tf-firewall" {
 
   allow {
     protocol = "tcp"
-    ports    = ["80"]
+    ports    = ["80", "443"]
   }
 }
