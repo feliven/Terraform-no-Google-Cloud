@@ -9,7 +9,8 @@ resource "google_compute_instance" "tf-instance-1" {
   }
 
   network_interface {
-    network = "default"
+    network    = "tf-vpc-alura-gcp-ace"
+    subnetwork = "subnet-01"
     access_config {}
   }
 
@@ -31,29 +32,8 @@ resource "google_compute_instance" "tf-instance-2" {
   }
 
   network_interface {
-    network = "default"
-    access_config {}
-  }
-
-  metadata_startup_script = <<-EOT
-        #!/bin/bash
-    EOT
-
-  allow_stopping_for_update = true
-}
-
-resource "google_compute_instance" "tf-instance-9000" {
-  name         = "tf-instance-9000"
-  machine_type = "e2-standard-2"
-
-  boot_disk {
-    initialize_params {
-      image = "debian-cloud/debian-12"
-    }
-  }
-
-  network_interface {
-    network = "default"
+    network    = "tf-vpc-alura-gcp-ace"
+    subnetwork = "subnet-02"
     access_config {}
   }
 
