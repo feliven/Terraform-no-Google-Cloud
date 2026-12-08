@@ -78,7 +78,7 @@ resource "google_compute_instance" "free-tier-vm" {
       temp_dir="$(mktemp -d)"
       trap 'rm -rf "$temp_dir"' EXIT
 
-      printf '%s' "$ENV_CONTENT" > "$temp_dir/springbootapp.env.upload"
+      printf '%s' "$ENV_CONTENT" > "$temp_dir/.env.upload"
       printf '%s' "$SSL_CERT" > "$temp_dir/top.pem.upload"
       printf '%s' "$SSL_KEY" > "$temp_dir/top.key.upload"
       unset ENV_CONTENT SSL_CERT SSL_KEY
@@ -91,7 +91,7 @@ resource "google_compute_instance" "free-tier-vm" {
       gcloud compute scp \
         --project="${var.project_id}" \
         --zone="${var.zone}" \
-        "$temp_dir/springbootapp.env.upload" \
+        "$temp_dir/.env.upload" \
         "$temp_dir/top.pem.upload" \
         "$temp_dir/top.key.upload" \
         "ubuntu@${self.name}:/home/ubuntu/.startup-secrets/"

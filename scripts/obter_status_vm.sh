@@ -25,24 +25,26 @@ fi
 
 echo "Consultando $INSTANCE_NAME ($ZONE, projeto $PROJECT_ID)..."
 REMOTE_COMMAND=$(cat <<'EOF'
-  CLOUD_INIT_STATUS=$(cloud-init status 2>&1) || true
-  if POSTGRES_STATUS=$(sudo systemctl status postgresql --no-pager 2>&1); then
-    POSTGRES_OK=true
-  else
-    POSTGRES_OK=false
+  echo "=== cloud-init ==="
+  cloud-init status || true
+  echo ""
+  echo "=== pm2-ubuntu.service ==="
+  PM2_OK=true
+  if ! sudo systemctl status pm2-ubuntu --no-pager; then
+    PM2_OK=false
   fi
-  if SPRING_STATUS=$(sudo systemctl status springbootapp --no-pager 2>&1); then
-    SPRING_OK=true
-  else
-    SPRING_OK=false
+  echo ""
+  echo "=== pm2 list ==="
+  if ! pm2 status; then
+    PM2_OK=false
   fi
-  if NGINX_STATUS=$(sudo systemctl status nginx --no-pager 2>&1); then
-    NGINX_OK=true
-  else
+  echo ""
+  echo "=== nginx.service ==="
+  NGINX_OK=true
+  if ! sudo systemctl status nginx --no-pager; then
     NGINX_OK=false
   fi
-
-  if [ "$POSTGRES_OK" = false ] || [ "$SPRING_OK" = false ] || [ "$NGINX_OK" = false ]; then
+  if [ "$PM2_OK" = false ] || [ "$NGINX_OK" = false ]; then
     echo ""
     echo "=== ultimas linhas do startup-script no syslog ==="
     STARTUP_LOGS=$(sudo grep -F "google_metadata_script_runner" /var/log/syslog | tail -n 5)
@@ -52,12 +54,6 @@ REMOTE_COMMAND=$(cat <<'EOF'
       echo "Nenhuma linha do google_metadata_script_runner encontrada em /var/log/syslog."
     fi
   fi
-
-  printf '\n'
-  printf '=== cloud-init ===\n%s\n\n' "$CLOUD_INIT_STATUS"
-  printf '=== postgresql.service ===\n%s\n\n' "$POSTGRES_STATUS"
-  printf '=== springbootapp.service ===\n%s\n\n' "$SPRING_STATUS"
-  printf '=== nginx.service ===\n%s\n' "$NGINX_STATUS"
 EOF
 )
 

@@ -20,10 +20,10 @@ variable "env_content" {
 
   validation {
     condition = alltrue([
-      for key in ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD", "REQUESTY_KEY"] :
+      for key in ["SUPABASE_URL", "SUPABASE_ANON_KEY"] :
       can(regex("(?m)^${key}=.+$", var.env_content))
-    ]) && !can(regex("(?m)^(DB_PASSWORD|REQUESTY_KEY)=CHANGE_ME.*$", var.env_content))
-    error_message = "env_content deve conter DB_HOST, DB_NAME, DB_USER, DB_PASSWORD e REQUESTY_KEY; substitua os valores CHANGE_ME por valores novos."
+    ]) && !can(regex("(?m)^(SUPABASE_ANON_KEY)=CHANGE_ME.*$", var.env_content))
+    error_message = "env_content deve conter SUPABASE_URL e SUPABASE_ANON_KEY; substitua os valores CHANGE_ME por valores novos."
   }
 }
 
