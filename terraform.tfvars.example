@@ -1,0 +1,16 @@
+env_content = <<-EOT
+  # Cole aqui o conteudo do seu .env
+  CHAVE=valor
+EOT
+
+ssl_cert = <<-EOT
+  -----BEGIN CERTIFICATE-----
+  # Cole aqui o conteudo do /etc/ssl/cloudflare/top.pem
+  -----END CERTIFICATE-----
+EOT
+
+ssl_key = <<-EOT
+  -----BEGIN PRIVATE KEY-----
+  # Cole aqui o conteudo do /etc/ssl/cloudflare/top.key
+  -----END PRIVATE KEY-----
+EOT
